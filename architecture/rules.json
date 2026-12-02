@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "source_root": "backend/studio",
+  "layers": {
+    "contracts": ["contracts"],
+    "core": ["contracts", "core"],
+    "modules": ["contracts", "core", "modules"],
+    "adapters": ["contracts", "core", "adapters"],
+    "apps": ["contracts", "core", "modules", "adapters", "apps"]
+  },
+  "public_surfaces": ["api", "contracts"],
+  "protected_paths": ["AGENTS.md", "ARCHITECTURE.md", ".gitignore", ".github/", "architecture/", "tools/", "tests/architecture/", "docs/OWNER_SETUP.md"],
+  "blocked_directory_names": ["data", "secrets", "private", "production", "uploads", "models", "node_modules", ".venv", "__pycache__"],
+  "blocked_suffixes": [".pem", ".key", ".p12", ".pfx", ".sqlite", ".sqlite3", ".db", ".db-wal", ".db-shm", ".safetensors", ".gguf", ".ckpt", ".log"],
+  "max_file_bytes": 2000000,
+  "frontend_source_enabled": false
+}

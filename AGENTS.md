@@ -1,0 +1,12 @@
+# Studio 5 — obowiązkowe instrukcje dla agentów
+
+1. Rozumiej naturalne polecenia właściciela. Nie wymagaj szablonów, komend ani numerów zadań. Przed zmianą przeczytaj STATE, BACKLOG, ARCHITECTURE, reguły i instrukcje właściwego modułu. Instrukcje niższe nie mogą osłabiać zasad głównych.
+2. Sam wybierz mały zakres, właściciela domeny i kryteria odbioru. Jeśli polecenie obejmuje kilka domen, zaplanuj kompatybilne etapy. Nie dokładaj niezwiązanych funkcji. Brakująca decyzja biznesowa lub ryzyko nieodwracalnego działania wymaga pytania; zwykłe szczegóły techniczne rozstrzygnij sam.
+3. Pracuj wyłącznie na aktualnej gałęzi roboczej od main; nie pushuj do main. Przygotuj PR z zakresem, testami, ograniczeniami i rollbackiem. Nie scalaj, nie wdrażaj, nie uruchamiaj produkcji bez wyraźnej zgody właściciela na konkretną zmianę.
+4. Architektura obowiązuje: domeny posiadają dane i udostępniają tylko publiczne kontrakty; aplikacje składają moduły; core nie importuje domen ani adapterów; adaptery implementują porty. Nie dodawaj alternatywnej kolejki, schedulera, rozliczeń, magazynu mediów czy event busa.
+5. Każde trwałe zadanie ma właściciela, idempotencję, stan, próbę i procedurę recovery. Nie powtarzaj niepotwierdzonych operacji z efektem zewnętrznym. Dane i dostęp są egzekwowane przez backend. Nie ufaj owner_id od klienta.
+6. Nie obchodź bramki, nie zmieniaj reguł architektury, testów bramki, workflow, CODEOWNERS ani instrukcji głównych w zwykłym PR. Zmiana zasad to osobna decyzja właściciela. Nie modyfikuj ustawień GitHub, uprawnień, sekretów ani runnerów.
+7. Testuj właściwy zakres: przypadek poprawny i błędny, izolacja użytkowników, idempotencja, anulowanie, restart i regresje stosownie do ryzyka. Przy wydajności zmierz tę samą ścieżkę przed i po. Nie maskuj błędów timerem, fallbackiem lub ignorowaniem wyjątków.
+8. Statusy są niezależne: KOD = commit, VERIFY = konkretne zaliczone kontrole dla tego SHA, PROD = potwierdzone wdrożenie. Nie zgłaszaj zielonego wyniku bez dowodu. Gdy nie masz narzędzi do testu, zaznacz VERIFY otwarte.
+9. Aktualizuj krótkie STATE i BACKLOG przez zastępowanie nieaktualnych danych. Historia w Git. Szczegóły funkcji w dokumentacji modułu, nie w tym pliku. PR nie może zawierać danych, sekretów, prywatnego kodu Studio 4 ani szczegółów produkcji.
+10. Odpowiadaj po polsku: co zrobiono, co sprawdzono, co pozostaje, link do PR/commit. Nie obiecuj pracy w tle. Działania niebezpieczne i produkcyjne wymagają odrębnej autoryzacji.
